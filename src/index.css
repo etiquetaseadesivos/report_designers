@@ -1,0 +1,141 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 43 52% 91%;
+    --foreground: 0 0% 29%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 29%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 29%;
+
+    --primary: 236 28% 42%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 221 100% 80%;
+    --secondary-foreground: 236 28% 42%;
+
+    --muted: 43 52% 85%;
+    --muted-foreground: 0 0% 45%;
+
+    --accent: 174 30% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 354 47% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 0 0% 78%;
+    --input: 0 0% 78%;
+    --ring: 236 28% 42%;
+
+    --radius: 42px;
+
+    /* Dashboard custom tokens */
+    --navy: 236 28% 42%;
+    --navy-light: 221 100% 80%;
+    --danger: 354 47% 55%;
+    --danger-soft: 359 100% 78%;
+    --warning: 37 76% 60%;
+    --warning-soft: 43 100% 73%;
+    --success: 170 30% 48%;
+    --success-soft: 164 50% 72%;
+    --pie-c1: 0 100% 65%;
+    --pie-c2: 298 100% 71%;
+    --pie-c3: 237 100% 67%;
+    --pie-c4: 33 100% 50%;
+    --bar-production: 221 100% 77%;
+    --bar-time: 168 40% 71%;
+    --bar-errors: 0 65% 62%;
+    --bar-delays: 40 80% 61%;
+
+    --shadow-soft: 0 8px 20px rgba(61, 61, 61, 0.08);
+    --radius-xl: 42px;
+    --radius-lg: 30px;
+    --radius-pill: 999px;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Nunito", sans-serif;
+  }
+}
+
+@layer components {
+  .dashboard-panel {
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-soft);
+    padding: clamp(24px, 2.8vh, 50px) clamp(18px, 1.6vw, 30px);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .dashboard-panel-navy {
+    @apply dashboard-panel;
+    background: hsl(var(--navy));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .dashboard-panel-danger {
+    @apply dashboard-panel;
+    background: hsl(var(--danger));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .dashboard-panel-warning {
+    @apply dashboard-panel;
+    background: hsl(var(--warning));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .dashboard-panel-success {
+    @apply dashboard-panel;
+    background: hsl(var(--success));
+    color: hsl(var(--primary-foreground));
+  }
+
+  .font-display {
+    font-family: "Baloo 2", cursive;
+  }
+}
+
+/* Clock animations */
+@keyframes rotateMinute {
+  from { transform: translateX(0) rotate(0deg); }
+  to { transform: translateX(0) rotate(360deg); }
+}
+
+@keyframes rotateHour {
+  from { transform: translateX(0) rotate(0deg); }
+  to { transform: translateX(0) rotate(360deg); }
+}
+
+/* Period transition */
+.dashboard-grid {
+  transition: opacity 0.22s ease, transform 0.22s ease;
+}
+
+.dashboard-grid.is-switching {
+  opacity: 0;
+  transform: translateY(8px);
+}
